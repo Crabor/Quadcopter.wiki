@@ -16,4 +16,4 @@
 
 * 重点知识
 
-  * [test.md](test.md)
+  * [test.md](test)
