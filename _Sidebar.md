@@ -1,4 +1,4 @@
-[首页](Home.md)
+[首页](Home)
 
 学习四轴
 
@@ -16,4 +16,4 @@
 
 * 重点知识
 
-  * [test.md](test)
+  * [test](test)
