@@ -16,4 +16,4 @@
 
 * 重点知识
 
-  * [test.md](https://github.com/Crabor/Four-Axis-Vehicle/blob/master/docs/%E9%87%8D%E7%82%B9%E7%9F%A5%E8%AF%86/test.md)
+  * [test.md](test.md)
