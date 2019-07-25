@@ -10,14 +10,8 @@
 
   * [综合设计II总结报告.docx](https://github.com/Crabor/Quadcopter/raw/withDocs/docs/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/%E7%BB%BC%E5%90%88%E8%AE%BE%E8%AE%A1II%E6%80%BB%E7%BB%93%E6%8A%A5%E5%91%8A.docx)
 
-* 疑难解答
+* [疑难解答](problemSolved.md)
 
 * 疑难未解
 
 * 重点知识
-<<<<<<< HEAD
-
-  * [test](test)
-  
-=======
->>>>>>> cc3e3f3b28545bf58b97cbd3bce5f8c26440944f
