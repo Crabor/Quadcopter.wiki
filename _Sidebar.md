@@ -12,6 +12,6 @@
 
 * [疑难解答](problemSolved)
 
-* 疑难未解
+* [疑难未解](problemUnsolved)
 
-* 重点知识
+* [重点知识](point)
