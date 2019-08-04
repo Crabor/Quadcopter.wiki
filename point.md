@@ -49,3 +49,80 @@
 ![图10](https://i.loli.net/2019/07/26/5d3a87ae9cd6c63249.png)
 
 我选择`HSE`（`X1`晶振，频率8MHz）作为时钟源，经过`PLL`（`M`=8、`N`=336、`P`=4）后成为`SYSCLK`（84MHz），`AHB`分频器分频系数为1（即不分频），`APB1`分频系数为2（即`PCLK1`=42MHz），`APB2`分频系数为1（即`PCLK2`=84MHz）。
+
+## 2019.8.3
+
+### Altium Designer 15 快速上手
+
+这个礼拜的重心放在了画PCB板子上，因为自己之前从未接触过所以自己打算一个礼拜学会基本操作然后成功自己画一块板子。说实话自己还是没有太大把握，但好在昨天（星期六）终于把板子画好了！期间看了很多网上资料也踩了很多坑，这里打算在自己印象还深刻的时候记录下自己的画板子的过程，做个笔记以免未来再次画板子时又重蹈覆辙。特此感谢B站[知创学院](https://www.bilibili.com/video/av15615751)，我反复看了多遍后终于是学会了如何操作Altium Designer 15。
+
+首先应当理解为什么我们要自己设计一块PCB。在我的理解中，PCB的作用就是把各个元器件组织起来，避免采用过多杂乱无章的杜邦线连接，且提高了系统的稳定性。那么Altium Designer是如何设计PCB的呢？
+
+简单的来说就是两个部分：元器件和布线。元器件部分包括如何自己设计元器件库、如何摆放个元器件的位置等等，布线部分包括布线规则、多层板设计、敷铜操作等等。
+
+#### *元器件库的设计*
+
+首先是建立一个PCB空文件夹，里面再新建两个空文件夹：IntLib文件夹用以存放元器件集成库项目，PCB文件夹用以保存原理图文件和PCB文件。
+
+![图11](https://i.loli.net/2019/08/04/Z9pMFUaD34T1l58.png)
+
+打开Altium Designer 15（后续简称AD15），新建元器件集成库项目，并将它放在自己建立的IntLib文件夹下。
+
+![图12](https://i.loli.net/2019/08/04/jxl7AQaDBMbwKTt.png)
+![图13](https://i.loli.net/2019/08/04/RABuzrsMmXyKobT.png)
+
+右击集成库文件，添加原理图库文件和元器件库文件。
+
+![图14](https://i.loli.net/2019/08/04/GA17lpLzrfsvQxB.png)
+![图15](https://i.loli.net/2019/08/04/OG7LN2mBCoXlH6p.png)
+
+然后点击保存集成库项目文件。接着打开刚才新建的原理图库文件，开始新建并设计一个元器件的原理图。
+
+![图16](https://i.loli.net/2019/08/04/eOY84jdz6Diu5Ga.png)
+
+如想修改引脚标号，双击改引脚即可。接着就是打开刚才新建的元器件库文件，开始新建并设计一个元器件。
+
+![图17](https://i.loli.net/2019/08/04/sElRTY8SyPCnMHf.png)
+![图18](https://i.loli.net/2019/08/04/XoB9sI53iHCyjgr.png)
+
+需注意的是走线如果在TopLayer（BottomLayer）的话就是信号线或者电源线，如果在TopOverlay（BottomOverlay）的画就是丝印标志，不会影响实际电路。然后就是参照点设置，这里强烈建议设置一脚为原点，这里踩过坑，不然后面PCB板设计的时候会出大问题！还有就是栅格间距，一般设成1.27mm，因为标准就是这个！别问那么多啦，设成这个你会发现很爽的！还有就是元器件库文件的焊盘标识一定要和原理图库文件的引脚号对应上！
+
+>> 资料链接：[在画PCB图中为什么移动器件的时候一下子移动的很远](http://www.51hei.com/bbs/dpj-131647-1.html)
+
+![图19](https://i.loli.net/2019/08/04/YCHigJ2WnQMEqNx.png)
+![图20](https://i.loli.net/2019/08/04/uZfVxPylWkRDc8b.png)
+![图21](https://i.loli.net/2019/08/04/2SehQOH9EF7aocx.png)
+
+接着记得先保存一下工程，然后切回原理图库文件，进行原理图和元器件的绑定封装！
+
+![图22](https://i.loli.net/2019/08/04/IuRBok6Wyvqz7GZ.png)
+![图23](https://i.loli.net/2019/08/04/3w7AObSyRrfYe2G.png)
+![图24](https://i.loli.net/2019/08/04/XoR5aQ72bFT1dxN.png)
+
+这样一来就将原理图和元器件绑定封装在一起了。接着就是编译集成库项目，生成集成库！
+
+![图25](https://i.loli.net/2019/08/04/SXzO5fZoxU4u8bp.png)
+
+#### *原理图与PCB的绘制*
+
+在PCB文件夹下新建PCB工程，添加PCB文件和原理图文件。
+
+![图26](https://i.loli.net/2019/08/04/2Z43eNCBuRdHprE.png)
+![图27](https://i.loli.net/2019/08/04/6TfeKHzX2xtJMQd.png)
+![图28](https://i.loli.net/2019/08/04/zL5OJvPAkEUVmwh.png)
+
+接下来就是原理图绘制。
+
+![图29](https://i.loli.net/2019/08/04/IOXFBdDZSeLT7Pm.png)
+
+接着将原理图更新同步到PCB。
+
+![图30](https://i.loli.net/2019/08/04/s7p5ntoHOiNdSQ9.png)
+![图31](https://i.loli.net/2019/08/04/nOAbRQ2om1NTLwv.png)
+![图32](https://i.loli.net/2019/08/04/WjxIg8QV1RYDEaP.png)
+
+在PCB文件中，我们要做的事情就是网络类的设置、布线规则设定、元器件位置摆放、布线、敷铜、logo放置。因为内容太多，可参照B站[知创学院](https://www.bilibili.com/video/av15615751)的视频。
+
+最后提一下logo的设置，AD15是没有那个logocreater的脚本的，需要从网上下载，然后logo是要bmp文件格式的，最重要的是一定要**单色位图**，也即只有黑白两种颜色深度！
+
+以上就是关于AD15画板子的所有步骤。
